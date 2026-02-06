@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏋️ Wellness Habits Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffffcc;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 38px;
+      color: #006d77;
+      margin-bottom: 40px;
+    }
+
+    .question {
+      background-color: #f5fcff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #cceeff;
+    }
+
+    .question-number {
+      font-weight: bold;
+      color: #006d77;
+      font-size: 20px;
+    }
+
+    .answers input[type="radio"] {
+      margin-right: 10px;
+      transform: scale(1.3);
+      accent-color: #006d77;
+    }
+
+    .answers label {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      margin: 10px 0;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      transition: background-color 0.3s ease;
+      color: #333;
+    }
+
+    .answers input[type="radio"]:checked + .answer-label {
+      background-color: #fafafb;
+      color: rgb(5, 0, 0);
+    }
+
+    .answers .answer-label:hover {
+      background-color: #fbfcfd;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 20px;
+      color: white;
+      background-color: #006d77;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #006d77;
+    }
+
+    .analysis {
+      background-color: #e6f7ff;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 40px;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .result-text {
+      font-size: 24px;
+      font-weight: bold;
+      color: #006d77;
+      margin-bottom: 15px;
+    }
+
+    .tips {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .back-home-btn {
+      background-color: #008080;
+      color: white;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color: #006666;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏋️ Wellness Habits Quiz</h1>
+    <form id="quizForm">
+      <!-- Question 1 -->
+      <div class="question">
+        <span class="question-number">1.</span> How often do you exercise in a week?
+        <div class="answers">
+          <label><input type="radio" name="q1" value="1"><span class="answer-label">Rarely</span></label>
+          <label><input type="radio" name="q1" value="2"><span class="answer-label">1-2 times</span></label>
+          <label><input type="radio" name="q1" value="3"><span class="answer-label">3-4 times</span></label>
+          <label><input type="radio" name="q1" value="4"><span class="answer-label">5+ times</span></label>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="question">
+        <span class="question-number">2.</span> How would you rate your daily water intake?
+        <div class="answers">
+          <label><input type="radio" name="q2" value="1"><span class="answer-label">Very low</span></label>
+          <label><input type="radio" name="q2" value="2"><span class="answer-label">Average</span></label>
+          <label><input type="radio" name="q2" value="3"><span class="answer-label">Good</span></label>
+          <label><input type="radio" name="q2" value="4"><span class="answer-label">Excellent</span></label>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="question">
+        <span class="question-number">3.</span> How many hours of sleep do you get each night?
+        <div class="answers">
+          <label><input type="radio" name="q3" value="1"><span class="answer-label">Less than 5 hours</span></label>
+          <label><input type="radio" name="q3" value="2"><span class="answer-label">5-6 hours</span></label>
+          <label><input type="radio" name="q3" value="3"><span class="answer-label">7-8 hours</span></label>
+          <label><input type="radio" name="q3" value="4"><span class="answer-label">More than 8 hours</span></label>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="question">
+        <span class="question-number">4.</span> How often do you eat fresh fruits and vegetables?
+        <div class="answers">
+          <label><input type="radio" name="q4" value="1"><span class="answer-label">Rarely</span></label>
+          <label><input type="radio" name="q4" value="2"><span class="answer-label">Once a day</span></label>
+          <label><input type="radio" name="q4" value="3"><span class="answer-label">Twice a day</span></label>
+          <label><input type="radio" name="q4" value="4"><span class="answer-label">Several times a day</span></label>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="question">
+        <span class="question-number">5.</span> Do you have a regular stress management routine (e.g., meditation, deep breathing)?
+        <div class="answers">
+          <label><input type="radio" name="q5" value="1"><span class="answer-label">No routine</span></label>
+          <label><input type="radio" name="q5" value="2"><span class="answer-label">Occasionally</span></label>
+          <label><input type="radio" name="q5" value="3"><span class="answer-label">Sometimes</span></label>
+          <label><input type="radio" name="q5" value="4"><span class="answer-label">Regularly</span></label>
+        </div>
+      </div>
+
+      <!-- Question 6 -->
+      <div class="question">
+        <span class="question-number">6.</span> How often do you take breaks from screen time?
+        <div class="answers">
+          <label><input type="radio" name="q6" value="1"><span class="answer-label">Rarely</span></label>
+          <label><input type="radio" name="q6" value="2"><span class="answer-label">Occasionally</span></label>
+          <label><input type="radio" name="q6" value="3"><span class="answer-label">Often</span></label>
+          <label><input type="radio" name="q6" value="4"><span class="answer-label">Always</span></label>
+        </div>
+      </div>
+
+      <!-- Question 7 -->
+      <div class="question">
+        <span class="question-number">7.</span> How often do you engage in outdoor activities?
+        <div class="answers">
+          <label><input type="radio" name="q7" value="1"><span class="answer-label">Rarely</span></label>
+          <label><input type="radio" name="q7" value="2"><span class="answer-label">Occasionally</span></label>
+          <label><input type="radio" name="q7" value="3"><span class="answer-label">Often</span></label>
+          <label><input type="radio" name="q7" value="4"><span class="answer-label">Regularly</span></label>
+        </div>
+      </div>
+
+      <!-- Question 8 -->
+      <div class="question">
+        <span class="question-number">8.</span> How balanced is your diet on a daily basis?
+        <div class="answers">
+          <label><input type="radio" name="q8" value="1"><span class="answer-label">Very unbalanced</span></label>
+          <label><input type="radio" name="q8" value="2"><span class="answer-label">Somewhat balanced</span></label>
+          <label><input type="radio" name="q8" value="3"><span class="answer-label">Balanced</span></label>
+          <label><input type="radio" name="q8" value="4"><span class="answer-label">Very balanced</span></label>
+        </div>
+      </div>
+
+      <!-- Question 9 -->
+      <div class="question">
+        <span class="question-number">9.</span> Do you manage your time well to prioritize wellness activities?
+        <div class="answers">
+          <label><input type="radio" name="q9" value="1"><span class="answer-label">Rarely</span></label>
+          <label><input type="radio" name="q9" value="2"><span class="answer-label">Sometimes</span></label>
+          <label><input type="radio" name="q9" value="3"><span class="answer-label">Often</span></label>
+          <label><input type="radio" name="q9" value="4"><span class="answer-label">Always</span></label>
+        </div>
+      </div>
+
+      <!-- Question 10 -->
+      <div class="question">
+        <span class="question-number">10.</span> How often do you engage in mindfulness or relaxation practices?
+        <div class="answers">
+          <label><input type="radio" name="q10" value="1"><span class="answer-label">Never</span></label>
+          <label><input type="radio" name="q10" value="2"><span class="answer-label">Occasionally</span></label>
+          <label><input type="radio" name="q10" value="3"><span class="answer-label">Frequently</span></label>
+          <label><input type="radio" name="q10" value="4"><span class="answer-label">Always</span></label>
+        </div>
+      </div>
+
+      <!-- Additional Questions Go Here -->
+
+      <button type="button" class="submit-btn" onclick="showResults()">Submit</button>
+    </form>
+
+    <div class="analysis" id="resultAnalysis">
+      <div class="result-text" id="resultText"></div>
+      <div class="tips" id="tipsText"></div>
+      <button class="back-home-btn" onclick="window.location.href='quiz.html'">Back to Quizzes</button>
+    </div>
+  </div>
+
+  <script>
+    function showResults() {
+      var totalScore = 0;
+      var formElements = document.getElementById("quizForm").elements;
+      
+      for (var i = 0; i < formElements.length; i++) {
+        if (formElements[i].type === "radio" && formElements[i].checked) {
+          totalScore += parseInt(formElements[i].value);
+        }
+      }
+
+      var resultText = document.getElementById("resultText");
+      var tipsText = document.getElementById("tipsText");
+      var resultAnalysis = document.getElementById("resultAnalysis");
+
+      resultAnalysis.style.display = "block";
+
+      if (totalScore <= 15) {
+        resultText.innerHTML = "You're doing well, but there's room for improvement!";
+        tipsText.innerHTML = "Consider adding more physical activity and balancing your meals.";
+      } else if (totalScore <= 30) {
+        resultText.innerHTML = "You're on the right track! Keep up the good work.";
+        tipsText.innerHTML = "Focus on consistent sleep and diet habits for better results.";
+      } else {
+        resultText.innerHTML = "Great job! You're on top of your wellness habits.";
+        tipsText.innerHTML = "Keep it up! Your habits are setting a great example for others.";
+      }
+    }
+  </script>
+</body>
+</html>

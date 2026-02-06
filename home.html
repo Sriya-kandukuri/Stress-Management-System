@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calmify - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'DM Sans', sans-serif;
+      background-color: #e8f0f2;
+      color: #1f3f49;
+      overflow-x: hidden;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 50px;
+      padding: 60px 20px 20px;
+      font-weight: 700;
+      color: #006d77;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    /* Fade-in animation for grid items */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 40px 80px;
+      opacity: 0;
+      animation: fadeInGrid 2s forwards;
+    }
+
+    .grid-item {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      text-align: center;
+      padding: 40px 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      opacity: 0;
+      animation: fadeInItems 1s ease forwards;
+    }
+
+    .grid-item:hover {
+      transform: translateY(-6px);
+      background-color: rgba(255, 255, 255, 1);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+      color: #006d77;
+      transition: transform 0.2s ease;
+    }
+
+    .icon:hover {
+      transform: scale(1.1);
+    }
+
+    .label {
+      font-size: 22px;
+      font-weight: 500;
+      color: #004d40;
+    }
+
+    /* Go Back Button */
+    .go-back-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 15px 40px;
+      font-size: 18px;
+      background-color: #006d77;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .go-back-btn:hover {
+      background-color: #004d40;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    /* Keyframes for animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInGrid {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInItems {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="title">🌿 Calmify</div>
+
+  <div class="grid-container">
+    <div class="grid-item" onclick="location.href='chatbot.html'">
+      <div class="icon">🤖</div>
+      <div class="label">Chatbot</div>
+    </div>
+
+    <div class="grid-item" onclick="location.href='quiz.html'">
+      <div class="icon">📒</div>
+      <div class="label">Self-Assessment Quiz</div>
+    </div>
+
+    <div class="grid-item" onclick="location.href='tips.html'">
+      <div class="icon">🌸</div>
+      <div class="label">Stress Relief Tips</div>
+    </div>
+
+    <div class="grid-item" onclick="location.href='meditation.html'">
+      <div class="icon">🧘</div>
+      <div class="label">Meditation Guide</div>
+    </div>
+
+    <div class="grid-item" onclick="location.href='music.html'">
+      <div class="icon">🎵</div>
+      <div class="label">Relaxing Music</div>
+    </div>
+
+    <div class="grid-item" onclick="location.href='games.html'">
+      <div class="icon">🎮</div>
+      <div class="label">Fun Games</div>
+    </div>
+  </div>
+
+  <!-- Go Back Button -->
+  <button class="go-back-btn" onclick="location.href='index.html'">← Back to Dashboard</button>
+
+</body>
+</html>

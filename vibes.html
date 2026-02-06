@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Positive Vibes Generator 🌟</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top right, #aefab5, #d0fccc);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      color: #6a0572;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+    }
+
+    #vibe-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 1.8rem;
+      color: #333;
+      width: 80%;
+      max-width: 500px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      background: #6a0572;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #9c27b0;
+    }
+
+    #back-btn {
+      margin-top: 20px;
+      background: #444;
+    }
+
+    #back-btn:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌟 Positive Vibes Generator 🌈</h1>
+
+  <div id="vibe-box">Click the button below to feel amazing! 😊</div>
+  <button onclick="generateVibe()">Generate Vibe 💖</button>
+  <button id="back-btn" onclick="location.href='games.html'">← Back to Games</button>
+
+  <audio id="vibe-sound" src="https://www.soundjay.com/button/sounds/button-29.mp3"></audio>
+
+  <script>
+    const vibes = [
+      "🌞 You are a light in this world!",
+      "💪 You are stronger than you think.",
+      "🌈 Great things are coming your way!",
+      "✨ You radiate positivity.",
+      "💖 You deserve happiness and peace.",
+      "🔥 You are unstoppable!",
+      "🎯 Every day is a new chance to shine.",
+      "🍀 You are lucky, kind, and full of potential.",
+      "🌻 You make the world better just by being you.",
+      "☀️ Keep going, you’re doing amazing!"
+    ];
+
+    const vibeBox = document.getElementById('vibe-box');
+    const sound = document.getElementById('vibe-sound');
+
+    function generateVibe() {
+      const vibe = vibes[Math.floor(Math.random() * vibes.length)];
+      vibeBox.classList.remove('fade-in');
+      void vibeBox.offsetWidth; // reset animation
+      vibeBox.textContent = vibe;
+      vibeBox.classList.add('fade-in');
+      sound.currentTime = 0;
+      sound.play();
+    }
+  </script>
+</body>
+</html>

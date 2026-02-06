@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stress Relief Tips | Calmify</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #d0f4f7, #fdfdfd);
+      color: #2c3e50;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+      animation: fadeInDown 1s ease;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #00695c;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #4e696a;
+      margin-top: 10px;
+    }
+
+    .tips-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      padding: 30px 8% 100px;
+    }
+
+    .tip {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 25px 30px;
+      gap: 25px;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .tip:nth-child(1)  { animation-delay: 0.1s; }
+    .tip:nth-child(2)  { animation-delay: 0.2s; }
+    .tip:nth-child(3)  { animation-delay: 0.3s; }
+    .tip:nth-child(4)  { animation-delay: 0.4s; }
+    .tip:nth-child(5)  { animation-delay: 0.5s; }
+    .tip:nth-child(6)  { animation-delay: 0.6s; }
+    .tip:nth-child(7)  { animation-delay: 0.7s; }
+    .tip:nth-child(8)  { animation-delay: 0.8s; }
+    .tip:nth-child(9)  { animation-delay: 0.9s; }
+    .tip:nth-child(10) { animation-delay: 1s; }
+
+    .emoji {
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+
+    .text-content {
+      flex: 1;
+    }
+
+    .text-content h3 {
+      font-size: 22px;
+      color: #004d40;
+      margin-bottom: 8px;
+    }
+
+    .text-content p {
+      font-size: 17px;
+      color: #34495e;
+    }
+
+    .back-home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #00796b;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-home-btn:hover {
+      background-color: #004d40;
+      transform: translate(-50%, -5px);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .tip {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .emoji {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿Stress Relief Tips</h1>
+    <p>Take a moment. Breathe. These tips are here to help you feel better</p>
+  </header>
+
+  <div class="tips-container">
+
+    <div class="tip">
+      <div class="emoji">🌬️</div>
+      <div class="text-content">
+        <h3>Deep Breathing</h3>
+        <p>Inhale for 4 seconds, hold for 4, exhale for 4. It slows your heart and clears your mind.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">🌳</div>
+      <div class="text-content">
+        <h3>Take a Nature Walk</h3>
+        <p>Walking outdoors or near greenery can lower cortisol and help you reconnect with yourself.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">🎧</div>
+      <div class="text-content">
+        <h3>Listen to Soothing Music</h3>
+        <p>Instrumental, soft pop, or lo-fi music can instantly relax your nerves.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">🖌️</div>
+      <div class="text-content">
+        <h3>Draw or Doodle</h3>
+        <p>Art is a great outlet to calm anxious energy — even simple sketching helps.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">🛁</div>
+      <div class="text-content">
+        <h3>Take a Warm Shower</h3>
+        <p>Let the water wash away the tension. Add essential oils for extra relief.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">📖</div>
+      <div class="text-content">
+        <h3>Read a Comfort Book</h3>
+        <p>Fiction or poetry that makes you feel safe can transport you from worry to peace.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">💤</div>
+      <div class="text-content">
+        <h3>Short Nap</h3>
+        <p>10–20 minute naps refresh your brain without making you groggy.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">📔</div>
+      <div class="text-content">
+        <h3>Write it Out</h3>
+        <p>Journaling helps release bottled emotions and thoughts, even if just a few lines.</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">😄</div>
+      <div class="text-content">
+        <h3>Smile or Laugh</h3>
+        <p>Watch a funny video or call a friend. Laughing reduces stress hormones!</p>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="emoji">☕</div>
+      <div class="text-content">
+        <h3>Make Your Favorite Drink</h3>
+        <p>Tea, cocoa, or smoothie — take your time to enjoy it mindfully ☁️</p>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="home.html" class="back-home-btn">🏠 Back to Home</a>
+
+</body>
+</html>

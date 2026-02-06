@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coloring Canvas 🎨</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(to top right, #caf0f8, #ade8f4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 20px;
+      color: #0077b6;
+      font-size: 2.2rem;
+    }
+
+    canvas {
+      border: 2px solid #0077b6;
+      border-radius: 10px;
+      background: white;
+      cursor: crosshair;
+    }
+
+    .controls {
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .controls input,
+    .controls select,
+    .controls button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+    }
+
+    button:hover {
+      background: #00b4d8;
+    }
+
+    #back-btn {
+      margin: 20px 0;
+      padding: 10px 25px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    #back-btn:hover {
+      background-color: #00b4d8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Color Your Mood</h1>
+  <div class="controls">
+    <input type="color" id="colorPicker" value="#000000"/>
+    <select id="brushSize">
+      <option value="2">Thin</option>
+      <option value="5" selected>Medium</option>
+      <option value="10">Thick</option>
+      <option value="20">Extra Thick</option>
+    </select>
+    <button onclick="undo()">Undo</button>
+    <button onclick="redo()">Redo</button>
+    <button onclick="clearCanvas()">Clear</button>
+  </div>
+  <canvas id="drawingCanvas" width="800" height="500"></canvas>
+  <button id="back-btn" onclick="location.href='games.html'">← Back to Games</button>
+
+  <script>
+    const canvas = document.getElementById('drawingCanvas');
+    const ctx = canvas.getContext('2d');
+    const colorPicker = document.getElementById('colorPicker');
+    const brushSize = document.getElementById('brushSize');
+    let painting = false;
+    let undoStack = [];
+    let redoStack = [];
+
+    function startPosition(e) {
+      painting = true;
+      saveState(undoStack);
+      redoStack = [];
+      draw(e);
+    }
+
+    function endPosition() {
+      painting = false;
+      ctx.beginPath();
+    }
+
+    function draw(e) {
+      if (!painting) return;
+      const rect = canvas.getBoundingClientRect();
+      ctx.lineWidth = brushSize.value;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = colorPicker.value;
+      ctx.shadowBlur = 0;
+      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function saveState(stack) {
+      stack.push(canvas.toDataURL());
+    }
+
+    function restoreState(stack1, stack2) {
+      if (stack1.length === 0) return;
+      saveState(stack2);
+      const img = new Image();
+      img.src = stack1.pop();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+    }
+
+    function undo() {
+      restoreState(undoStack, redoStack);
+    }
+
+    function redo() {
+      restoreState(redoStack, undoStack);
+    }
+
+    function clearCanvas() {
+      saveState(undoStack);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    canvas.addEventListener('mousedown', startPosition);
+    canvas.addEventListener('mouseup', endPosition);
+    canvas.addEventListener('mouseout', endPosition);
+    canvas.addEventListener('mousemove', draw);
+  </script>
+</body>
+</html>

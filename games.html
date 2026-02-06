@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stress-Free Games 🎮</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #c2f0f7, #fef6e4);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 38px;
+      color: #2b6777;
+      margin-bottom: 50px;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      width: 100%;
+      max-width: 1100px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 40px 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      animation: slideUp 1s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .game-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #2b6777;
+    }
+    .back-home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #00796b;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-home-btn:hover {
+      background-color: #004d40;
+      transform: translate(-50%, -5px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stress Relief Games 🎮</h1>
+
+  <div class="container">
+    <div class="game-card" onclick="location.href='memory.html'">
+      <div class="game-icon">🧠</div>
+      <h2>Memory Match Game</h2>
+    </div>
+    <div class="game-card" onclick="location.href='coloring.html'">
+      <div class="game-icon">🎨</div>
+      <h2>Coloring Canvas</h2>
+    </div>
+    <div class="game-card" onclick="location.href='balloon.html'">
+      <div class="game-icon">🎈</div>
+      <h2>Balloon Popper</h2>
+    </div>
+    <div class="game-card" onclick="location.href='vibes.html'">
+      <div class="game-icon">🌈</div>
+      <h2>Positive Vibes Generator</h2>
+    </div>
+  </div>
+  <a href="home.html" class="back-home-btn">🏠 Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meditation Guide - Calmify</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #e8f0f2;
+      color: #1f3f49;
+      line-height: 1.6;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 42px;
+      margin: 50px 20px 20px;
+      font-weight: 700;
+      color: #004d64;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      color: #007680;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      font-size: 17px;
+      color: #334e58;
+      margin-bottom: 20px;
+    }
+
+    .section iframe {
+      width: 100%;
+      height: 350px;
+      border-radius: 10px;
+      border: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .section iframe:hover {
+      transform: scale(1.02);
+    }
+
+    .back-home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #00796b;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-home-btn:hover {
+      background-color: #004d40;
+      transform: translate(-50%, -5px);
+    }
+
+    .center-btn {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .page-title { font-size: 30px; }
+      .section iframe { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">🧘‍♀️ Your Personalized Meditation Guide</h1>
+
+  <!-- Guided Meditation -->
+  <div class="section">
+    <h2>🧘‍♂️ Guided Meditation</h2>
+    <p>Follow along with this soothing guided meditation to relax and clear your mind.</p>
+    <iframe src="https://www.youtube.com/embed/pDLcM2--wT8" allowfullscreen></iframe>
+  </div>
+
+  <!-- Breathing Exercise -->
+  <div class="section">
+    <h2>🫁 Breathing Meditation</h2>
+    <p>Calm your body and mind with slow and deep breaths. This helps you control anxiety, lower stress, and sleep better.</p>
+    <iframe src="https://www.youtube.com/embed/aNXKjGFUlMs" allowfullscreen></iframe>
+  </div>
+
+  <!-- Mantra Meditation -->
+  <div class="section">
+    <h2>📿 Mantra Meditation</h2>
+    <p>Focus your mind and shift your energy using powerful sounds. Repeating a mantra can lead you to deep relaxation.</p>
+    <iframe src="https://www.youtube.com/embed/1ZYbU82GVz4" allowfullscreen></iframe>
+  </div>
+
+  <!-- Mindfulness Meditation -->
+  <div class="section">
+    <h2>🧘 Mindfulness Meditation</h2>
+    <p>Be aware of your present moment, your surroundings, and emotions without judgment. It’s a practice of gentle awareness.</p>
+    <iframe src="https://www.youtube.com/embed/w6T02g5hnT4" allowfullscreen></iframe>
+  </div>
+
+  <!-- Back to Home Button -->
+  <div class="center-btn">
+    <a href="home.html" class="back-home-btn">🏠 Back to Home</a>
+  </div>
+
+</body>
+</html>

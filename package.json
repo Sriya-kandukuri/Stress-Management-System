@@ -1,0 +1,17 @@
+{
+    "name": "ai-chatbot",
+    "version": "1.0.0",
+    "description": "Real AI chatbot using Gemini API",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "@clerk/clerk-react": "^5.28.1",
+        "@google/generative-ai": "^0.24.0",
+        "express": "^4.21.2"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}

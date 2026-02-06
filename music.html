@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Relaxing Music Hub 🎶</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #fff);
+      color: #333;
+    }
+
+    header {
+      background-color: #00695c;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    main {
+      padding: 2rem 1rem;
+      max-width: 100%;
+    }
+
+    .genre-selector {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .genre-selector select {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+    }
+
+    .video-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.5rem;
+      padding: 1rem;
+      scroll-behavior: smooth;
+    }
+
+    .video-card {
+      flex: 0 0 auto;
+      width: 560px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      background: white;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .video-card:hover {
+      transform: scale(1.02);
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 315px;
+      display: block;
+      border: none;
+    }
+
+    .video-card h4 {
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 1rem;
+      background-color: #f7f7f7;
+      margin: 0;
+    }
+
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Relaxing Music Hub 🎶</h1>
+    <p>Select a genre to soothe your mind and soul</p>
+  </header>
+
+  <main>
+    <div class="genre-selector">
+      <label for="genre">Choose Genre:</label>
+      <select id="genre">
+        <option value="nature">Nature Sounds</option>
+        <option value="lofi">Lo-Fi</option>
+        <option value="instrumental">Instrumental</option>
+        <option value="classical">Classical</option>
+        <option value="jazz">Jazz</option>
+        <option value="ambient">Ambient</option>
+        <option value="piano">Piano</option>
+        <option value="sleep">Sleep Music</option>
+        <option value="binaural">Binaural Beats</option>
+        <option value="spa">Spa & Wellness</option>
+      </select>
+    </div>
+
+    <div class="video-row" id="videoContainer"></div>
+  </main>
+
+  <footer>&copy; 2025 Stress Management System</footer>
+
+  <script>
+    
+    const videoData = {
+      nature: [
+    { id: "ipf7ifVSeDU", title: "Meadow Ambience 🌼" },
+    { id: "3Vj8cQKAOj4", title: "Waterfall Meditation 💧" },
+    { id: "1ZYbU82GVz4", title: "Rain in Forest 🌧️" },
+    { id: "OdIJ2x3nxzQ", title: "Night Crickets 🌌" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" }
+  ],
+  lofi: [
+    { id: "jfKfPfyJRdk", title: "Lo-Fi Beats 🎧" },
+    { id: "5qap5aO4i9A", title: "Chillhop Radio ☕" },
+    { id: "DWcJFNfaw9c", title: "Lo-Fi Study 📚" },
+    { id: "kgx4WGK0oNU", title: "Sunset Vibes 🌇" },
+    { id: "riwzQ50aq3I", title: "Cafe Rain ☔" },
+    { id: "XULUBg_ZcAU", title: "Lo-Fi Flow 🌊" }
+  ],
+  instrumental: [
+    { id: "uVJ3Yny1vDg", title: "Guitar Harmony 🎸" },
+    { id: "2OEL4P1Rz04", title: "Violin Peace 🎻" },
+    { id: "Jg50FZ0NRdE", title: "Gentle Strings 🪕" },
+    { id: "CcsUYu0PVxY", title: "Mood Lift 🎼" },
+    { id: "dSTZscf0l1M", title: "Calm Mind ✨" },
+    { id: "qFZKK7K52uQ", title: "Soothing Touch 🌿" }
+  ],
+  classical: [
+    { id: "X2S43i66Oj8", title: "Mozart Magic 🎵" },
+    { id: "K1b8AhIsSYQ", title: "Bach Bliss 🎼" },
+    { id: "OCyk0TyocLA", title: "Relax Sonata 🎶" },
+    { id: "xUNqsfFUwhY", title: "Cello Dreams 🎻" },
+    { id: "mfTg4b4ToxU", title: "Symphony Calm 🕊️" },
+    { id: "YtUWjsl0MeM", title: "Gentle Piano 🎹" }
+  ],
+  jazz: [
+    { id: "ux4hcStimAA", title: "Late Night Jazz 🌃" },
+    { id: "HMnrl0tmd3k", title: "Smooth Sax 🎷" },
+    { id: "TckWmT6shxk", title: "Chill Cafe ☕" },
+    { id: "Vn8phH0k5HI", title: "Soul Lounge 🎺" },
+    { id: "xGfHhUu4gS8", title: "Mellow Jazz 🎶" },
+    { id: "A6gP10BcQUU", title: "Jazz Breeze 🍃" }
+  ],
+  ambient: [
+    { id: "2OEL4P1Rz04", title: "Ambient Calm 🌌" },
+    { id: "Jg50FZ0NRdE", title: "Space Drift ✨" },
+    { id: "CcsUYu0PVxY", title: "Mood Lift 🎼" },
+    { id: "dSTZscf0l1M", title: "Calm Mind ✨" },
+    { id: "qFZKK7K52uQ", title: "Soothing Touch 🌿" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" }
+  ],
+  piano: [
+    { id: "mfTg4b4ToxU", title: "Soft Piano Touch 🎹" },
+    { id: "YtUWjsl0MeM", title: "Dreamy Keys 🌙" },
+    { id: "CcsUYu0PVxY", title: "Mood Lift 🎼" },
+    { id: "dSTZscf0l1M", title: "Calm Mind ✨" },
+    { id: "qFZKK7K52uQ", title: "Soothing Touch 🌿" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" }
+  ],
+  sleep: [
+    { id: "3Vj8cQKAOj4", title: "Waterfall Meditation 💧" },
+    { id: "1ZYbU82GVz4", title: "Rain in Forest 🌧️" },
+    { id: "OdIJ2x3nxzQ", title: "Night Crickets 🌌" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" },
+    { id: "WymWJOihQFQ", title: "Forest River & Birds 🌲" },
+    { id: "ipf7ifVSeDU", title: "Meadow Ambience 🌼" }
+  ],
+  binaural: [
+    { id: "3Vj8cQKAOj4", title: "Waterfall Meditation 💧" },
+    { id: "1ZYbU82GVz4", title: "Rain in Forest 🌧️" },
+    { id: "OdIJ2x3nxzQ", title: "Night Crickets 🌌" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" },
+    { id: "WymWJOihQFQ", title: "Forest River & Birds 🌲" },
+    { id: "ipf7ifVSeDU", title: "Meadow Ambience 🌼" }
+  ],
+  spa: [
+    { id: "3Vj8cQKAOj4", title: "Waterfall Meditation 💧" },
+    { id: "1ZYbU82GVz4", title: "Rain in Forest 🌧️" },
+    { id: "OdIJ2x3nxzQ", title: "Night Crickets 🌌" },
+    { id: "eKFTSSKCzWA", title: "Mountain Stream 🏞️" },]
+    };
+
+    const genreSelect = document.getElementById("genre");
+    const videoContainer = document.getElementById("videoContainer");
+
+    function loadVideos(genre) {
+      const videos = videoData[genre];
+      videoContainer.innerHTML = "";
+      videos.forEach((video) => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.innerHTML = `
+          <iframe src="https://www.youtube.com/embed/${video.id}?enablejsapi=1"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen></iframe>
+          <h4>${video.title}</h4>
+        `;
+        videoContainer.appendChild(card);
+      });
+
+      const iframes = document.querySelectorAll("iframe");
+      const players = [];
+
+      iframes.forEach((iframe, i) => {
+        const player = new YT.Player(iframe, {
+          events: {
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                players.forEach((p, j) => {
+                  if (i !== j) p.pauseVideo();
+                });
+              }
+            }
+          }
+        });
+        players.push(player);
+      });
+    }
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = () => {
+      loadVideos("nature");
+    };
+
+    genreSelect.addEventListener("change", () => {
+      loadVideos(genreSelect.value);
+    });
+  </script>
+</body>
+</html>

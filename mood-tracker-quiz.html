@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Tracker Quiz 🧠</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #d9f3f3, #f5fffa);
+      color: #2b6777;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2b6777;
+      font-size: 36px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    ol {
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 25px;
+      list-style: none;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 15px;
+      background: #f0fbfb;
+      border-radius: 8px;
+      border: 1px solid #d1eeee;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .options label:hover {
+      background-color: #e0f7f7;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    button {
+      width: 100%;
+      display: block;
+      margin: 30px auto 10px;
+      background-color: #2b6777;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d4f5d;
+    }
+
+    #moodResult {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    #backHomeBtn {
+      text-align: center;
+      margin-top: 20px;
+      display: none;
+    }
+
+    #backHomeBtn a {
+      color: white;
+      background-color: #2b6777;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    #backHomeBtn a:hover {
+      background-color: #1d4f5d;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .question {
+        font-size: 16px;
+      }
+
+      button {
+        padding: 12px 20px;
+        font-size: 15px;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Mood Tracker Quiz 🧠</h1>
+    <form id="moodForm">
+      <ol>
+        <!-- Questions -->
+        <li>
+          <div class="question">1. How did you sleep last night?</div>
+          <div class="options">
+            <label><input type="radio" name="q1" value="Happy"> Great</label>
+            <label><input type="radio" name="q1" value="Tired"> Poorly</label>
+            <label><input type="radio" name="q1" value="Neutral"> Okay</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">2. How is your energy level today?</div>
+          <div class="options">
+            <label><input type="radio" name="q2" value="Happy"> High</label>
+            <label><input type="radio" name="q2" value="Tired"> Low</label>
+            <label><input type="radio" name="q2" value="Neutral"> Average</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">3. How's your appetite today?</div>
+          <div class="options">
+            <label><input type="radio" name="q3" value="Happy"> Normal</label>
+            <label><input type="radio" name="q3" value="Tired"> Low</label>
+            <label><input type="radio" name="q3" value="Neutral"> Not sure</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">4. Have you felt anxious or stressed?</div>
+          <div class="options">
+            <label><input type="radio" name="q4" value="Tired"> Yes</label>
+            <label><input type="radio" name="q4" value="Neutral"> A little</label>
+            <label><input type="radio" name="q4" value="Happy"> No</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">5. How social have you been today?</div>
+          <div class="options">
+            <label><input type="radio" name="q5" value="Happy"> Very</label>
+            <label><input type="radio" name="q5" value="Neutral"> Somewhat</label>
+            <label><input type="radio" name="q5" value="Tired"> Not at all</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">6. Are you enjoying your activities today?</div>
+          <div class="options">
+            <label><input type="radio" name="q6" value="Happy"> Yes</label>
+            <label><input type="radio" name="q6" value="Neutral"> A little</label>
+            <label><input type="radio" name="q6" value="Tired"> No</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">7. How focused have you felt?</div>
+          <div class="options">
+            <label><input type="radio" name="q7" value="Happy"> Very focused</label>
+            <label><input type="radio" name="q7" value="Neutral"> Somewhat</label>
+            <label><input type="radio" name="q7" value="Tired"> Not focused</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">8. How often have you smiled today?</div>
+          <div class="options">
+            <label><input type="radio" name="q8" value="Happy"> Often</label>
+            <label><input type="radio" name="q8" value="Neutral"> Sometimes</label>
+            <label><input type="radio" name="q8" value="Tired"> Rarely</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">9. Have you taken time to relax today?</div>
+          <div class="options">
+            <label><input type="radio" name="q9" value="Happy"> Yes</label>
+            <label><input type="radio" name="q9" value="Neutral"> Not yet</label>
+            <label><input type="radio" name="q9" value="Tired"> No</label>
+          </div>
+        </li>
+        <li>
+          <div class="question">10. Overall, how would you rate your mood?</div>
+          <div class="options">
+            <label><input type="radio" name="q10" value="Happy"> Good</label>
+            <label><input type="radio" name="q10" value="Neutral"> Okay</label>
+            <label><input type="radio" name="q10" value="Tired"> Bad</label>
+          </div>
+        </li>
+      </ol>
+      <button type="button" id="submitBtn" onclick="submitMood()" disabled>Submit</button>
+    </form>
+    <div id="moodResult"></div>
+    <div id="backHomeBtn">
+      <a href="quiz.html">← Back to Quizzes</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('moodForm');
+    const submitBtn = document.getElementById('submitBtn');
+    form.addEventListener('change', () => {
+      const totalAnswered = new FormData(form);
+      submitBtn.disabled = [...Array(10)].some((_, i) => !totalAnswered.get('q' + (i + 1)));
+    });
+
+    function submitMood() {
+      const answers = new FormData(form);
+      let moodScores = { Happy: 0, Neutral: 0, Tired: 0 };
+      for (let [_, value] of answers.entries()) moodScores[value]++;
+      let result = "Your mood seems balanced.";
+      if (moodScores.Happy > moodScores.Tired && moodScores.Happy > moodScores.Neutral) {
+        result = "😊 You seem to be in a great mood today!";
+      } else if (moodScores.Tired > moodScores.Happy && moodScores.Tired > moodScores.Neutral) {
+        result = "😔 You might be feeling low. Try some self-care.";
+      } else {
+        result = "😐 You're feeling okay. Maybe do something fun!";
+      }
+      document.getElementById('moodResult').innerText = result;
+      document.getElementById('backHomeBtn').style.display = "block";
+    }
+  </script>
+</body>
+</html>

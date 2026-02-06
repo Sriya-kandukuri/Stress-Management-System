@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebeeeb);
+      color: #2c3e50;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffffee;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 36px;
+      text-align: center;
+      color: #ff6f91;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .about-section {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #444;
+      text-align: justify;
+    }
+
+    .about-section p {
+      margin-bottom: 20px;
+    }
+
+    .team {
+      margin-top: 40px;
+    }
+
+    .team h2 {
+      font-size: 24px;
+      color: #007acc;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .member {
+      background: linear-gradient(135deg, #fdfbfb, #e2ebf0);
+      padding: 16px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .emoji {
+      font-size: 28px;
+    }
+
+    .member-info {
+      line-height: 1.5;
+    }
+
+    .member-info strong {
+      color: #444;
+    }
+
+    .member-info em {
+      font-style: normal;
+      color: #888;
+      font-size: 15px;
+    }
+
+    .back-home-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 12px 30px;
+      font-size: 18px;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      text-decoration: none;
+      text-align: center;
+      width: fit-content;
+      transition: 0.3s;
+    }
+
+    .back-home-btn:hover {
+      background: #13689d;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .member {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>About Our Project ✨</h1>
+    <p class="subtitle">A warm little corner of the internet to relax, smile & feel better 💛</p>
+
+    <div class="about-section">
+      <p>We created this project to bring mental health support in a fun and calming way — through simple games, soothing visuals, and an AI friend to talk to.</p>
+      <p>We’re a team of three — each with different strengths. One of us handled all the tech magic, while the rest supported with ideas, testing, content, and late-night motivation 💬🧠✨</p>
+      <p>It was a beautiful experience working together, and if this website makes even one person feel seen or better — that's our biggest reward 💫</p>
+    </div>
+
+    <div class="team">
+      <h2>Meet the Team 💕</h2>
+      <div class="team-grid">
+        <div class="member">
+          <div class="emoji">💻</div>
+          <div class="member-info">
+            <strong>Sriya Kandukuri</strong><br>
+            <em>Full-Stack Developer & Designer</em><br>
+            Brought the entire platform to life with love and detail.
+          </div>
+        </div>
+        <div class="member">
+          <div class="emoji">🎨</div>
+          <div class="member-info">
+            <strong>Bandi Samsritha</strong><br>
+            <em>Creative Thinker & Content Curator</em><br>
+            Helped shape the concept, quizzes, chatbot tone and ideas.
+          </div>
+        </div>
+        <div class="member">
+          <div class="emoji">🔍</div>
+          <div class="member-info">
+            <strong>Kanthi Manmitha</strong><br>
+            <em>Research & Feedback</em><br>
+            Tested everything, gave honest feedback, and stood by till the end.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-home-btn">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Your Wellness Quizzes 🌱</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fafbfb;
+      color: #474848;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      padding: 40px;
+      background: #e0f6f4;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-out;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      color: #006d77;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quiz-option {
+      background: #fcfcfd;
+      color: #006d77;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      transition: background-color 0.3s ease;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    .quiz-option:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .quiz-option:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .quiz-option:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .quiz-option:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+
+    .quiz-option:nth-child(5) {
+      animation-delay: 1s;
+    }
+
+    .quiz-option h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-option p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-option button {
+      background: #006d77;
+      color: white;
+      font-size: 18px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .quiz-option button:hover {
+      background-color: #006d77;
+    }
+
+    .quiz-option span {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #006d77;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-home-btn:hover {
+      background-color: #006d77;
+      transform: translate(-50%, -5px);
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .quiz-option h2 {
+        font-size: 20px;
+      }
+
+      .quiz-option p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✨ Explore Your Wellness Quizzes ✨</h1>
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <span>🧘‍♀️</span>
+        <h2>Stress Level Assessment</h2>
+        <p>This quiz helps you assess your current stress level and provides personalized tips to manage stress effectively.</p>
+        <a href="stress-level-quiz.html">
+          <button>Take this Quiz</button>
+        </a>
+      </div>
+
+      <div class="quiz-option">
+        <span>💡</span>
+        <h2>Mental Health Awareness Quiz</h2>
+        <p>Check how much you know about mental health and learn essential facts to better understand emotional well-being.</p>
+        <a href="mental-health-awareness-quiz.html">
+          <button>Take this Quiz</button>
+        </a>
+      </div>
+
+      <div class="quiz-option">
+        <span>🏃‍♀️</span>
+        <h2>Wellness Habits Check</h2>
+        <p>Evaluate your daily habits to understand how they impact your wellness and find ways to enhance your lifestyle.</p>
+        <a href="wellness-habits-quiz.html">
+          <button>Take this Quiz</button>
+        </a>
+      </div>
+
+      <div class="quiz-option">
+        <span>📚</span>
+        <h2>Mental Health Facts Quiz</h2>
+        <p>Test your knowledge about mental health facts and discover interesting truths that can improve your emotional health.</p>
+        <a href="facts-quiz.html">
+          <button>Take this Quiz</button>
+        </a>
+      </div>
+
+      <div class="quiz-option">
+        <span>🙂</span>
+        <h2>Mood Tracker Quiz</h2>
+        <p>Monitor your mood and get insights on how your emotional state can be improved through mindfulness and habits.</p>
+        <a href="mood-tracker-quiz.html">
+          <button>Take this Quiz</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a href="home.html" class="back-home-btn">🏠 Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calmify 🍃 | Stress Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-color: #006d77;
+      --accent-color: #83c5be;
+      --bg-light: #e8f0f2;
+      --text-dark: #1f3f49;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      font-size: 18px;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 50px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--main-color);
+    }
+
+    .nav-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--main-color);
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--main-color);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #004d40;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .auth-buttons a {
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 30px;
+      background: var(--main-color);
+      color: white;
+      font-weight: 500;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .auth-buttons a:hover {
+      background: #004d40;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 20px 40px;
+      background: linear-gradient(135deg, #dff6f3, #f0f9fa);
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .hero-content {
+      text-align: center;
+      background: var(--glass-bg);
+      padding: 60px 40px;
+      border-radius: 25px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      max-width: 850px;
+      animation: scaleFade 1.2s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      color: var(--main-color);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      color: #004d40;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 18px;
+      background: var(--main-color);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #004d40;
+      transform: scale(1.05);
+    }
+
+    .content-section {
+      padding: 80px 20px;
+      text-align: center;
+      animation: slideIn 1s ease-in-out both;
+    }
+
+    .content-section h2 {
+      font-size: 42px;
+      color: var(--main-color);
+      margin-bottom: 25px;
+    }
+
+    .content-section p {
+      font-size: 20px;
+      color: #004d40;
+      max-width: 850px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleFade {
+      0% {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+      }
+
+      .nav-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        margin-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .content-section h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Calmify🍃</div>
+    <div class="nav-section">
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="resources.html">Resources</a>
+      </div>
+      <div class="auth-buttons">
+        <a href="login.html">Login</a>
+        <a href="signup.html" style="margin-left: 10px;">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Peace</h1>
+      <p>Take a moment for yourself — we’re here to help you manage stress and find tranquility.</p>
+      <button onclick="location.href='home.html'">Get Started</button>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="content-section">
+    <h2>Why Calmify?</h2>
+    <p>Join us on a journey to better mental well-being, supported by expert resources, personalized guidance, and tools that promote emotional balance and peace. Start your journey today — you deserve it.</p>
+  </section>
+
+</body>
+</html>
